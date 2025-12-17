@@ -69,7 +69,8 @@ curl --location 'localhost:8000/activities?reference-date={YYYY-MM}' \\
 
 **Description:** Update `description` or `performed_at` of an existing activity.
 
-**Status:** [ ] **To Be Created **
+**Status:** [ ] **To Be Created**
+
 **CURL:**
 
 ```bash
@@ -87,7 +88,7 @@ curl --location --request PUT 'localhost:8000/programs/{program_id}/activities/{
 
 **Description:** Remove an activity.
 
-**Status:** [ ] **To Be Created **
+**Status:** [ ] **To Be Created**
 
 **CURL:**
 
