@@ -16,3 +16,9 @@
 ## **User**
 
 - Cannot create a user with the same `slack_id` as an existing user.
+
+## **Schedule**
+
+- Checks which users completed the challenge and records the achievement.
+- Sends a general message to the users who completed the month's challenge.
+- When a user registers an activity from a previous month, checks if this activity completed the challenge and sends a congratulatory message.
