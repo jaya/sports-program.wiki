@@ -3,8 +3,10 @@
 ### 1. List All Programs
 
 **Description:** Retrieve a list of all active programs.
-**Status:** [x] **Ready
-CURL:**
+
+**Status:** [x] **Ready**
+
+**CURL:**
 
 ```bash
 curl --location 'localhost:8000/programs'
@@ -14,8 +16,10 @@ curl --location 'localhost:8000/programs'
 ### 2. Register Activity
 
 **Description:** Register a new activity for a specific program.
-**Status:** [x] **Ready
-CURL:**
+
+**Status:** [x] **Ready**
+
+**CURL:**
 
 ```bash
 curl --location 'localhost:8000/programs/{program_id}/activities' \\
@@ -31,14 +35,16 @@ curl --location 'localhost:8000/programs/{program_id}/activities' \\
 ### 3. List Activities for a Program
 
 **Description:** Retrieve activities for a specific program.
+
 **Status:** [/] **Needs Adjustment**
 
-- **Adjustment:** Add optional `reference-date` query filter.
+- **Adjustment:** Add optional `reference-date` query filter, when empty, retrieve the current month.
 - **Adjustment:** Response should include Program Name (currently only IDs).
+
 **CURL:**
 
 ```bash
-curl --location 'localhost:8000/programs/{program_id}/activities?reference-date=2025-11' \\
+curl --location 'localhost:8000/programs/{program_id}/activities?reference-date={YYYY-MM}' \\
 --header 'x-slack-user-id: {slack_id}'
 
 ```
@@ -46,13 +52,15 @@ curl --location 'localhost:8000/programs/{program_id}/activities?reference-date=
 ### 4. List All Activities
 
 **Description:** Retrieve all activities for the user across all programs.
+
 **Status:** [/] **Needs Adjustment**
 
-- **Adjustment:** Add optional `reference-date` query filter.
+- **Adjustment:** Add optional `reference-date` query filter, when empty, retrieve the current month.
+
 **CURL:**
 
 ```bash
-curl --location 'localhost:8000/activities?reference-date=2025-11' \\
+curl --location 'localhost:8000/activities?reference-date={YYYY-MM}' \\
 --header 'x-slack-user-id: {slack_id}'
 
 ```
@@ -60,8 +68,9 @@ curl --location 'localhost:8000/activities?reference-date=2025-11' \\
 ### 5. Edit Activity
 
 **Description:** Update `description` or `performed_at` of an existing activity.
-**Status:** [ ] **To Be Created 
-CURL:**
+
+**Status:** [ ] **To Be Created **
+**CURL:**
 
 ```bash
 curl --location --request PUT 'localhost:8000/programs/{program_id}/activities/{activity_id}' \\
@@ -77,8 +86,10 @@ curl --location --request PUT 'localhost:8000/programs/{program_id}/activities/{
 ### 6. Delete Activity
 
 **Description:** Remove an activity.
-**Status:** [ ] **To Be Created 
-CURL:**
+
+**Status:** [ ] **To Be Created **
+
+**CURL:**
 
 ```bash
 curl --location --request DELETE 'localhost:8000/programs/{program_id}/activities/{activity_id}' \\
@@ -93,7 +104,9 @@ curl --location --request DELETE 'localhost:8000/programs/{program_id}/activitie
 ### 1. List All Programs (Admin View)
 
 **Description:** Retrieve all programs (potentially including inactive ones).
+
 **Status:** [x] **Ready** (Currently same as User endpoint)
+
 **CURL:**
 
 ```bash
@@ -104,8 +117,10 @@ curl --location 'localhost:8000/programs'
 ### 2. Create Program
 
 **Description:** Create a new program.
-**Status:** [x] **Ready
-CURL:**
+
+**Status:** [x] **Ready**
+
+**CURL:**
 
 ```bash
 curl --location 'localhost:8000/programs' \\
@@ -129,30 +144,37 @@ CURL:**
 curl --location --request PUT 'localhost:8000/programs/{program_id}' \\
 --header 'Content-Type: application/json' \\
 --data '{
-    "end_date": "2026-12-31T23:59:59"
+    "name": "Jaya Motion",
+    "slack_channel": "C12345",
+    "start_date": "2025-11-03T00:00:00",
+    "end_date": "2026-11-03T23:59:59"
 }'
 
 ```
 
 ### 4. Internal: List Program Activities
 
-**Description:** Admin view to see activities for a program, optionally filtering by user and date.
-**Status:** [ ] **To Be Created
-CURL:**
+**Description:** Admin view to see activities for a program, mandatory filtering by user and date.
+
+**Status:** [ ] **To Be Created**
+
+**CURL:**
 
 ```bash
-curl --location 'localhost:8000/internal/programs/{program_id}/activities?reference-date=YYYY-MM&slack-id=U12345'
+curl --location 'localhost:8000/internal/programs/{program_id}/activities?reference-date={YYYY-MM}&slack-id={user_id}'
 
 ```
 
 ### 5. Internal: List Achievements
 
-**Description:** View achievements/completion status for a program.
-**Status:** [ ] **To Be Created
-CURL:**
+**Description:** View achievements/completion status for a program, when filter empty, retrieve the current month.
+
+**Status:** [ ] **To Be Created**
+
+**CURL:**
 
 ```bash
-curl --location 'localhost:8000/internal/programs/{program_id}/achievements?reference-date=YYYY-MM'
+curl --location 'localhost:8000/internal/programs/{program_id}/achievements?reference-date={YYYY-MM}'
 
 ```
 
@@ -163,8 +185,10 @@ curl --location 'localhost:8000/internal/programs/{program_id}/achievements?refe
 ### 1. Close Cycle
 
 **Description:** Trigger check for users who completed the monthly challenge.
-**Status:** [ ] **To Be Created
-CURL:**
+
+**Status:** [ ] **To Be Created**
+
+**CURL:**
 
 ```bash
 curl --location --request POST 'localhost:8000/programs/{program_id}/close-cycle'
@@ -174,8 +198,10 @@ curl --location --request POST 'localhost:8000/programs/{program_id}/close-cycle
 ### 2. Notify Achievements
 
 **Description:** Send notifications to users who completed the challenge.
-**Status:** [ ] **To Be Created
-CURL:**
+
+**Status:** [ ] **To Be Created**
+
+**CURL:**
 
 ```bash
 curl --location --request POST 'localhost:8000/achievements/notify'
