@@ -17,7 +17,9 @@ curl --location 'localhost:8000/programs'
 
 **Description:** Register a new activity for a specific program.
 
-**Status:** [x] **Ready**
+**Status:** [/] **Needs Adjustment**
+- **Adjustment:** Change param {program_id} for {slack_channel}.
+- **Adjustment:** Check if there is more than one program for the same {slack_channel}.
 
 **CURL:**
 
@@ -40,11 +42,12 @@ curl --location 'localhost:8000/programs/{program_id}/activities' \\
 
 - **Adjustment:** Add optional `reference-date` query filter, when empty, retrieve the current month.
 - **Adjustment:** Response should include Program Name (currently only IDs).
+- **Adjustment:** Change param {program_id} for {slack_channel}.
 
 **CURL:**
 
 ```bash
-curl --location 'localhost:8000/programs/{program_id}/activities?reference-date={YYYY-MM}' \\
+curl --location 'localhost:8000/programs/{slack_channel}/activities?reference-date={YYYY-MM}' \\
 --header 'x-slack-user-id: {slack_id}'
 
 ```
@@ -74,7 +77,7 @@ curl --location 'localhost:8000/activities?reference-date={YYYY-MM}' \\
 **CURL:**
 
 ```bash
-curl --location --request PUT 'localhost:8000/programs/{program_id}/activities/{activity_id}' \\
+curl --location --request PUT 'localhost:8000/programs/{slack_channel}/activities/{activity_id}' \\
 --header 'x-slack-user-id: {slack_id}' \\
 --header 'Content-Type: application/json' \\
 --data '{
@@ -93,7 +96,7 @@ curl --location --request PUT 'localhost:8000/programs/{program_id}/activities/{
 **CURL:**
 
 ```bash
-curl --location --request DELETE 'localhost:8000/programs/{program_id}/activities/{activity_id}' \\
+curl --location --request DELETE 'localhost:8000/programs/{slack_channel}/activities/{activity_id}' \\
 --header 'x-slack-user-id: {slack_id}'
 
 ```
