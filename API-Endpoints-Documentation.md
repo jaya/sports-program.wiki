@@ -144,7 +144,7 @@ curl --location 'localhost:8000/programs' \\
 
 **Status:** [x] **Ready**
 
-CURL:**
+**CURL:**
 
 ```bash
 curl --location --request PATCH 'localhost:8000/programs/{program_id}' \\
