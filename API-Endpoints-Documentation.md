@@ -141,11 +141,11 @@ curl --location 'localhost:8000/programs' \\
 ### 3. Edit Program
 
 **Description:** Update program details (e.g., start/end dates).
-**Status:** [ ] **To Be Created
+**Status:** [x] **Ready**
 CURL:**
 
 ```bash
-curl --location --request PUT 'localhost:8000/programs/{program_id}' \\
+curl --location --request PATCH 'localhost:8000/programs/{program_id}' \\
 --header 'Content-Type: application/json' \\
 --data '{
     "name": "Jaya Motion",
