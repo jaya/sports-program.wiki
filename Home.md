@@ -1,5 +1,5 @@
 # Functional Documentation – MVP
-** Sports Program (Slack Bot + REST API Backend)**  
+**Sports Program (Slack Bot + REST API Backend)**  
 
 ---
 
