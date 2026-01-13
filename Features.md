@@ -1,7 +1,7 @@
 # Features
 
 
-## 1. Feature: Create Program
+## Create Program
 
 ### Purpose
 Allow an **administrator** to create a new **Program (Challenge)** and associate it with a **specific Slack channel**, where participants will interact and register activities.
@@ -70,7 +70,7 @@ The admin executes a Slack command:
 
 ---
 
-## 2. Feature: Register Activities
+## Register Activities
 
 ### Purpose
 Allow **participants** to register activities associated with an **active program**, directly from the program’s Slack channel.
@@ -139,7 +139,7 @@ The user mentions the bot in the program channel:
 
 ---
 
-## 3. Feature: Automated Notifications
+## Feature: Automated Notifications
 
 ### Purpose
 Automatically **close program cycles** and **celebrate users who achieved program goals**, posting notifications to the Slack channel.
