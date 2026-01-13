@@ -25,7 +25,7 @@ Allow an **administrator** to create a new **Program (Challenge)** and associate
 
 ### Main Flow (MVP)
 
-* The admin executes a Slack command:
+The admin executes a Slack command:
 
 ```
 /create-program
