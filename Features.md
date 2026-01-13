@@ -44,7 +44,7 @@ The admin executes a Slack command:
 
 ### Business Rules
 
-- ❗ Only **one active program per Slack channel** is allowed.
+- Only **one active program per Slack channel** is allowed.
 - The cycle type in the MVP is **monthly**.
 - Future versions may support:
 - Weekly cycles
@@ -63,10 +63,8 @@ The admin executes a Slack command:
 
 ### Related Endpoints
 
-- `POST /programs`  
-→ Create a new program
-- `GET /list-programs`  
-→ List active programs
+- `POST /programs` - create a new program
+- `GET /list-programs` - list active programs
 
 ---
 
@@ -101,22 +99,22 @@ The user mentions the bot in the program channel:
 @bot register activity
 ```
 
-2. The bot identifies:
+The bot identifies:
 - The user
 - The Slack channel
 - The active program
-3. The backend validates:
+The backend validates:
 - The user is enrolled in the program.
 - The program is active.
-4. The activity is stored as an event.
-5. The bot confirms the registration in the channel.
+The activity is stored as an event.
+The bot confirms the registration in the channel.
 
 ---
 
 ### Business Rules
 
-- ❗ Activities must be registered **inside the program’s Slack channel**.
-- ❗ The user must be **enrolled in the program**.
+- Activities must be registered **inside the program’s Slack channel**.
+- The user must be **enrolled in the program**.
 - Each registration counts as **one occurrence** in the current cycle.
 - Duplicate or spam registrations must be prevented.
 
@@ -132,10 +130,8 @@ The user mentions the bot in the program channel:
 
 ### Related Endpoints
 
-- `POST /activities`  
-→ Register an activity
-- `GET /list-activities`  
-→ List activities by user or program
+- `POST /activities` - register an activity
+- `GET /list-activities` - list activities by user or program
 
 ---
 
@@ -164,14 +160,14 @@ Automatically **close program cycles** and **celebrate users who achieved progra
 
 ### Main Flow (MVP)
 
-1. A scheduled backend job runs at the end of the cycle.
-2. The system queries the activity records.
-3. For each user:
+A scheduled backend job runs at the end of the cycle.
+The system queries the activity records.
+For each user:
 - Counts total activities within the cycle.
-4. Users who meet the goal:
+Users who meet the goal:
 - Are marked as rewarded.
-5. The bot posts a celebration message in the Slack channel.
-6. (Future) Integration with **Kudos** or an internal rewards system.
+The bot posts a celebration message in the Slack channel.
+(Future) Integration with **Kudos** or an internal rewards system.
 
 ---
 
@@ -197,10 +193,8 @@ Automatically **close program cycles** and **celebrate users who achieved progra
 
 ### Related Endpoints
 
-- `GET /programs/{id}/summary`  
-→ Program cycle summary
-- `POST /notifications/celebrate` *(internal / job-triggered)*  
-→ Send celebration notifications
+- `GET /programs/{id}/summary` - program cycle summary
+- `POST /notifications/celebrate` *(internal / job-triggered)* - send celebration notifications
 
 ---
 
