@@ -34,11 +34,11 @@ The admin executes a Slack command:
 /create-program
 ```
 
-2. The bot prompts for the required program information.
-3. The backend validates:
+* The bot prompts for the required program information.
+* The backend validates:
 - Whether an active program already exists for the channel.
-4. The program is persisted in the backend.
-5. The bot confirms the program creation in the Slack channel.
+* The program is persisted in the backend.
+* The bot confirms the program creation in the Slack channel.
 
 ---
 
